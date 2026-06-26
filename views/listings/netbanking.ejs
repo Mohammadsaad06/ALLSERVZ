@@ -1,0 +1,76 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<div class="container py-5" style="margin-top: 4rem;">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4 fw-bold text-primary">
+            Pay via Net Banking
+          </h2>
+
+          <form>
+            <!-- Bank Selection -->
+            <div class="mb-4">
+              <label for="bank" class="form-label">
+                <i class="fa-solid fa-building-columns me-2 text-primary"></i>Select Your Bank
+              </label>
+              <select class="form-select" id="bank" required>
+                <option value="">Choose a bank</option>
+                <option value="HDFC">HDFC Bank</option>
+                <option value="ICICI">ICICI Bank</option>
+                <option value="SBI">State Bank of India</option>
+                <option value="Axis">Axis Bank</option>
+                <option value="Kotak">Kotak Mahindra</option>
+                <option value="PNB">Punjab National Bank</option>
+                <option value="BOB">Bank of Baroda</option>
+              </select>
+            </div>
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label for="netbankingUser" class="form-label">
+                <i class="fa-solid fa-user me-2 text-primary"></i>Net Banking Username
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="netbankingUser"
+                placeholder="Enter your username"
+                required
+              />
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+              <label for="netbankingPass" class="form-label">
+                <i class="fa-solid fa-lock me-2 text-primary"></i>Password
+              </label>
+              <input
+                type="password"
+                class="form-control"
+                id="netbankingPass"
+                placeholder="Enter your password"
+                required
+              />
+            </div>
+
+            <!-- Pay Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success fw-semibold">
+                <i class="fa-solid fa-right-to-bracket me-2"></i>Login & Pay
+              </button>
+            </div>
+          </form>
+
+          <p class="text-center mt-4 text-muted small">
+            You will be securely redirected to your bank’s website to complete the payment.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../include/footer") %>

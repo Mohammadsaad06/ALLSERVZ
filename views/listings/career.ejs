@@ -1,0 +1,122 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<!-- Hero Banner -->
+<section class="hero-careers py-5 bg-primary text-white">
+  <div class="container text-center">
+    <h1 class="display-4 fw-bold mb-3">Join Our Team at ALLSERVEZ</h1>
+    <p class="lead mb-4">We’re looking for talented and passionate individuals to help us redefine home services.</p>
+    <a href="#open-positions" class="btn btn-light btn-lg px-4">Explore Open Positions</a>
+  </div>
+</section>
+
+<!-- About Careers -->
+<section class="careers-about py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4 mb-md-0">
+        <img src="/images/careers-team.jpg" alt="ALLSERVEZ Team" class="img-fluid rounded shadow-sm">
+      </div>
+      <div class="col-md-6">
+        <h2 class="fw-bold mb-3">Why Work With Us?</h2>
+        <p>ALLSERVEZ is committed to growth, innovation, and a collaborative work culture. Join us to:</p>
+        <ul class="list-unstyled">
+          <li>✔ Work with a dynamic team</li>
+          <li>✔ Get opportunities for skill growth</li>
+          <li>✔ Make a real impact in the home services industry</li>
+        </ul>
+        <a href="#open-positions" class="btn btn-primary btn-lg mt-3">View Jobs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Open Positions -->
+<section id="open-positions" class="careers-jobs py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Current Openings</h2>
+    
+    <% if (jobs && jobs.length > 0) { %>
+      <div class="row g-4">
+        <% jobs.forEach((job, index) => { %>
+          <div class="col-md-6">
+            <div class="card shadow-sm rounded-4 p-3 h-100" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+              <div class="card-body d-flex flex-column">
+                <h5 class="fw-bold mb-2"><%= job.title %></h5>
+                <p class="text-muted mb-2"><i class="bi bi-geo-alt"></i> <%= job.location %></p>
+                <p class="text-muted mb-3"><%= job.description %></p>
+                <a href="#apply-form" class="btn btn-primary mt-auto">Apply Now</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="text-center text-muted fs-5">No current openings. Check back soon!</p>
+    <% } %>
+  </div>
+</section>
+
+<!-- Application Form -->
+<section id="apply-form" class="careers-apply py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">Apply for a Position</h2>
+    <p class="text-center text-muted mb-5">Fill out the form below and our HR team will get back to you.</p>
+
+    <form action="/careers/apply" method="POST" enctype="multipart/form-data" class="mx-auto" style="max-width: 700px;">
+      <div class="mb-3">
+        <label for="name" class="form-label fw-semibold">Full Name</label>
+        <input type="text" class="form-control" id="name" name="name" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email Address</label>
+        <input type="email" class="form-control" id="email" name="email" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="phone" class="form-label fw-semibold">Phone Number</label>
+        <input type="text" class="form-control" id="phone" name="phone" required>
+      </div>
+
+      <div class="mb-3">
+        <label for="position" class="form-label fw-semibold">Position Applying For</label>
+        <select class="form-select" id="position" name="position" required>
+          <% if (jobs && jobs.length > 0) { %>
+            <% jobs.forEach(job => { %>
+              <option value="<%= job.title %>"><%= job.title %></option>
+            <% }) %>
+          <% } else { %>
+            <option disabled>No openings</option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="mb-3">
+        <label for="resume" class="form-label fw-semibold">Upload Resume (PDF)</label>
+        <input type="file" class="form-control" id="resume" name="resume" accept=".pdf" required>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary btn-lg px-4">Submit Application</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<%- include("../include/footer") %>
+
+<!-- AOS Animations -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init({ once: true });
+</script>
+
+<style>
+  .hero-careers { background: url('/images/careers-hero.jpg') center/cover no-repeat; }
+  .careers-about img { max-height: 350px; object-fit: cover; }
+  .careers-jobs .card { transition: transform 0.3s ease; cursor: pointer; }
+  .careers-jobs .card:hover { transform: translateY(-5px); }
+  .careers-apply input, .careers-apply select { border-radius: 0.5rem; }
+</style>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('../partials/head') %>
+    <link rel="stylesheet" href="/css/reviews.css">
+    <title>Service Reviews - AllSERVEZ</title>
+</head>
+<body>
+    <%- include('../partials/navbar') %>
+
+    <div class="reviews-container">
+        <h1 class="reviews-heading">What Our Customers Say</h1>
+
+        <% if (reviews.length === 0) { %>
+            <p class="no-reviews">No reviews yet. Be the first to share your feedback!</p>
+        <% } else { %>
+            <div class="reviews-grid">
+                <% reviews.forEach(review => { %>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <h3 class="service-name"><%= review.service.name %></h3>
+                            <p class="review-user">by <%= review.user.name %></p>
+                        </div>
+
+                        <div class="stars">
+                            <% for(let i=1; i<=5; i++){ %>
+                                <% if(i <= review.rating) { %>
+                                    <span class="star filled">&#9733;</span>
+                                <% } else { %>
+                                    <span class="star">&#9734;</span>
+                                <% } %>
+                            <% } %>
+                        </div>
+
+                        <p class="review-comment">"<%= review.comment %>"</p>
+                        <p class="review-date">Posted on <%= new Date(review.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }) %></p>
+                    </div>
+                <% }) %>
+            </div>
+        <% } %>
+    </div>
+
+    <%- include('../partials/footer') %>
+</body>
+</html>

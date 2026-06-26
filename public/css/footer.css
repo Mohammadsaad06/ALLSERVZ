@@ -1,0 +1,88 @@
+footer {
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-family: 'Segoe UI', sans-serif;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.footer-link {
+  display: block;
+  color: #64748b;
+  text-decoration: none;
+  margin-bottom: 6px;
+  font-size: 15px;
+  transition: color 0.3s ease;
+}
+
+
+
+.footer-link:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.subscribe-input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-size: 14px;
+  width: 100%;
+}
+
+.subscribe-btn {
+  background-color: #2563eb;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  padding: 0.5rem;
+  font-size: 14px;
+  width: 100%;
+  transition: background-color 0.3s ease;
+}
+
+.subscribe-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.social-icons {
+  display: flex;
+  gap: 10px;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.social-icons a {
+  background-color: #e2e8f0;
+  color: #334155;
+  font-size: 16px;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+}
+
+.social-icons a:hover {
+  background-color: #2563eb;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+@media (max-width: 768px) {
+  footer {
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .footer-link {
+    margin-bottom: 10px;
+  }
+}

@@ -1,0 +1,138 @@
+.privacy-section {
+  background: linear-gradient(to right, #f8f9fa, #e9ecef);
+  padding: 5rem 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.privacy-section .container {
+  background-color: #ffffff;
+  padding: 3rem 2.5rem;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+  max-width: 960px;
+  margin: auto;
+  transition: all 0.3s ease;
+}
+
+.privacy-section h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #0d6efd;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.privacy-section h4 {
+  color: #212529;
+  font-size: 1.4rem;
+  font-weight: 600;
+  border-left: 4px solid #0d6efd;
+  padding-left: 1rem;
+  margin-top: 2.5rem;
+  position: relative;
+}
+
+.privacy-section p {
+  color: #495057;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  margin-top: 0.8rem;
+}
+
+.privacy-section ul {
+  padding-left: 1.5rem;
+  margin-top: 0.8rem;
+}
+
+.privacy-section ul li {
+  position: relative;
+  margin-bottom: 0.6rem;
+  padding-left: 1.2rem;
+  font-size: 1rem;
+  color: #495057;
+}
+
+.privacy-section ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0.1rem;
+  color: #0d6efd;
+  font-size: 0.9rem;
+}
+
+.privacy-section a {
+  color: #0d6efd;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.25s ease-in-out;
+}
+
+.privacy-section a:hover {
+  color: #084298;
+  text-decoration: underline;
+}
+
+.privacy-section .text-muted {
+  font-size: 0.95rem;
+  color: #6c757d;
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* Tablet (≤768px) */
+@media (max-width: 768px) {
+  .privacy-section {
+    padding: 4rem 1rem;
+  }
+
+  .privacy-section .container {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .privacy-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .privacy-section h4 {
+    font-size: 1.2rem;
+  }
+
+  .privacy-section p,
+  .privacy-section ul li {
+    font-size: 0.98rem;
+  }
+}
+
+/* Mobile (≤480px) */
+@media (max-width: 480px) {
+  .privacy-section {
+    padding: 3rem 1rem;
+  }
+
+  .privacy-section .container {
+    padding: 2rem 1.2rem;
+  }
+
+  .privacy-section h1 {
+    font-size: 1.9rem;
+  }
+
+  .privacy-section h4 {
+    font-size: 1.1rem;
+    padding-left: 0.8rem;
+  }
+
+  .privacy-section p,
+  .privacy-section ul li {
+    font-size: 0.95rem;
+  }
+
+  .privacy-section ul {
+    padding-left: 1.2rem;
+  }
+
+  .privacy-section ul li::before {
+    font-size: 0.8rem;
+  }
+}

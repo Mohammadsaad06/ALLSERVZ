@@ -1,0 +1,118 @@
+<nav class="navbar navbar-expand-lg bg-white fixed-top shadow-sm py-2">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="/">
+      <img
+        src="/images/logo.png"
+        alt="ALLSERVE'Z"
+        width="32"
+        height="32"
+        class="me-2"
+      />
+      ALLSERVEZ
+    </a>
+
+    <!-- Toggler (mobile) -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <!-- Search bar -->
+      <form
+        class="d-flex align-items-center flex-wrap gap-2 mx-lg-auto my-2 my-lg-0"
+        role="search"
+        action="/search"
+        method="get"
+      >
+        <input
+          class="form-control searchbar"
+          type="search"
+          name="q"
+          placeholder="Search For Services ..."
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-success" type="submit">
+          <i class="fa-solid fa-magnifying-glass me-1"  ></i>Search
+        </button>
+      </form>
+
+      <!-- Nav links -->
+      <ul
+        class="navbar-nav mb-2 mb-lg-0 align-items-lg-center"
+        style="font-size: 17px"
+      >
+        <li class="nav-item">
+          <a class="nav-link" href="/services" style="text-decoration: none">
+            <i class="fa-solid fa-briefcase me-1"></i>Services
+          </a>
+        </li>
+
+        <!-- ✅ Booking link based on session -->
+        <li class="nav-item">
+          <% if (bookingId) { %>
+          <a
+            class="nav-link"
+            href="/booking/status/<%= bookingId %>"
+            style="text-decoration: none"
+          >
+            <i class="fa-solid fa-calendar-check me-1"></i>Booking
+          </a>
+          <% } else { %>
+          <a
+            class="nav-link disabled"
+            href="#"
+            style="text-decoration: none"
+            title="No active booking"
+          >
+            <i class="fa-solid fa-calendar-check me-1"></i>Booking
+          </a>
+          <% } %>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/premium" style="text-decoration: none">
+            <i class="fa-solid fa-gem me-1"></i>Premium
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/contactus" style="text-decoration: none">
+            <i class="fa-solid fa-phone me-1"></i>Contact Us
+          </a>
+        </li>
+
+        <!-- User Dropdown -->
+        <li class="nav-item dropdown">
+          <a
+            class="nav-link dropdown-toggle"
+            href="#"
+            role="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+          >
+            <i class="fa-solid fa-user"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Signup</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="#">Login</a></li>
+          </ul>
+        </li>
+
+        <!-- Book Now Button -->
+        <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+          <a class="btn btn-primary" href="/services">Book Now</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

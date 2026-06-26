@@ -1,0 +1,55 @@
+.response-wrapper {
+  min-height: 90vh;
+  padding-top: 6rem;
+  background-color: #f3f6fa;
+}
+
+.response-card {
+  max-width: 600px;
+  margin: auto;
+  background: #ffffff;
+  padding: 3rem 2rem;
+  border-radius: 1.5rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.response-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.icon-box {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 1rem;
+}
+
+.message {
+  color: #198754;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.description {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 2rem;
+}
+
+.return-btn {
+  padding: 0.6rem 2rem;
+  border-radius: 50px;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+  transition: background-color 0.3s ease-in-out;
+}
+
+.return-btn:hover {
+  background-color: #0a58ca;
+}

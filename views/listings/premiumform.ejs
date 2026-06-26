@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Premium Plan Signup</title>
+  <style>
+    .error { color: #D8000C; font-size: .9rem; }
+    .btn { padding: .7rem 1rem; background: #007BFF; color: #fff; border: none; width: 100%; }
+    form { max-width: 400px; margin: auto; font-family: sans-serif; }
+  </style>
+</head>
+<body>
+  <h2>Premium Plan Signup</h2>
+  <form action="/premium/signup" method="post" novalidate>
+    <div>
+      <label for="name">Full name *</label>
+      <input id="name" type="text" name="name" required minlength="2"
+             value="<%= old?.name || "" %>">
+      <% if (errors?.name) { %>
+        <div class="error"><%= errors.name.msg %></div>
+      <% } %>
+    </div>
+
+    <div>
+      <label for="email">Email address *</label>
+      <input id="email" type="email" name="email" required
+             value="<%= old?.email || "" %>">
+      <% if (errors?.email) { %>
+        <div class="error"><%= errors.email.msg %></div>
+      <% } %>
+    </div>
+
+    <div>
+      <input id="agree" type="checkbox" name="agree" required <%= old?.agree === "on" ? "checked" : "" %>>
+      <label for="agree">I agree to the <a href="/privacy-policy" target="_blank">Privacy Policy</a></label>
+      <% if (errors?.agree) { %>
+        <div class="error"><%= errors.agree.msg %></div>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn">Proceed to Checkout</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<!-- Page-specific CSS -->
+<link rel="stylesheet" href="/css/premium.css">
+
+<!-- Hero Section -->
+<section class="premium-hero d-flex align-items-center text-white text-center">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Upgrade to Premium</h1>
+    <p class="lead">Unlock exclusive features, faster services & top-tier support.</p>
+    <a href="/subscribe" class="btn btn-warning btn-lg mt-4 px-5 shadow">Join Now</a>
+  </div>
+</section>
+
+<!-- Premium Benefits -->
+<section class="premium-benefits py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Why Go Premium?</h2>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="benefit-card text-center p-4">
+          <i class="fa-solid fa-clock fa-2x text-primary mb-3"></i>
+          <h5 class="fw-bold">Priority Booking</h5>
+          <p>Get your services scheduled faster with priority support.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="benefit-card text-center p-4">
+          <i class="fa-solid fa-tags fa-2x text-success mb-3"></i>
+          <h5 class="fw-bold">Exclusive Discounts</h5>
+          <p>Enjoy special offers and deals every month.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="benefit-card text-center p-4">
+          <i class="fa-solid fa-headset fa-2x text-danger mb-3"></i>
+          <h5 class="fw-bold">Dedicated Support</h5>
+          <p>Access a priority helpdesk with faster response times.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Premium Member Extra Benefits Section -->
+<section class="extra-benefits py-5 bg-white">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Premium Member Perks</h2>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="text-center p-3 border rounded shadow-sm">
+          <i class="fa-solid fa-user-shield fa-2x text-warning mb-3"></i>
+          <h6 class="fw-bold">Verified Professionals</h6>
+          <p class="small">Only top-rated and background-verified service professionals.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-center p-3 border rounded shadow-sm">
+          <i class="fa-solid fa-gift fa-2x text-pink mb-3"></i>
+          <h6 class="fw-bold">Free Service Credits</h6>
+          <p class="small">Get reward credits for select bookings and referrals.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-center p-3 border rounded shadow-sm">
+          <i class="fa-solid fa-thumbs-up fa-2x text-info mb-3"></i>
+          <h6 class="fw-bold">No Surge Charges</h6>
+          <p class="small">Flat pricing even during high demand or peak hours.</p>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="text-center p-3 border rounded shadow-sm">
+          <i class="fa-solid fa-star fa-2x text-success mb-3"></i>
+          <h6 class="fw-bold">Early Access</h6>
+          <p class="small">Try new services and offers before anyone else.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing-section py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Choose Your Plan</h2>
+    <div class="row justify-content-center g-4">
+      <div class="col-md-4">
+        <div class="pricing-card text-center p-4 border rounded shadow-sm h-100">
+          <h4 class="fw-bold mb-3">Monthly Plan</h4>
+          <h2 class="text-primary display-5">₹199</h2>
+          <p class="text-muted">per month</p>
+          <ul class="list-unstyled my-3 text-start">
+            <li>✔ All Premium Benefits</li>
+            <li>✔ Cancel Anytime</li>
+          </ul>
+          <a href="/subscribe/monthly" class="btn btn-outline-primary w-100 mt-3">Subscribe Monthly</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card featured text-center p-4 border border-2 border-success rounded shadow-lg h-100">
+          <h4 class="fw-bold mb-3 text-success">Yearly Plan</h4>
+          <h2 class="text-success display-5">₹1999</h2>
+          <p class="text-muted">per year</p>
+          <ul class="list-unstyled my-3 text-start">
+            <li>✔ 2 Months Free</li>
+            <li>✔ All Premium Benefits</li>
+          </ul>
+          <a href="/subscribe/yearly" class="btn btn-success w-100 mt-3">Subscribe Yearly</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include("../include/footer") %>

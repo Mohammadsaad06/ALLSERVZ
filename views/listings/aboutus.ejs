@@ -1,0 +1,120 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<!-- Page-specific CSS -->
+<link rel="stylesheet" href="/css/aboutus.css">
+
+<section class="about-us-section">
+  <div class="container">
+    <!-- Title -->
+    <div class="text-center section-header">
+      <h1>About Us</h1>
+      <p>Your trusted platform for all home and personal services</p>
+    </div>
+
+    <!-- Who We Are -->
+    <div class="row align-items-center mb-5">
+      <div class="col-md-6">
+        <h3>Who We Are</h3>
+        <p>
+          At <strong>ALLSERVEZ</strong>, we connect customers with skilled professionals for all home and personal service needs — from AC repair and plumbing to deep cleaning and appliance servicing.
+        </p>
+        <p>
+          Our platform is built on <strong>trust</strong>, <strong>transparency</strong>, and <strong>efficiency</strong>, ensuring seamless bookings, verified professionals, and top-notch service.
+        </p>
+      </div>
+      <div class="col-md-6 text-center">
+        <img id="ALLSERVEZ" src="/images/Heroimage-1.png" alt="About ALLSERVEZ" class="img-fluid about-img rounded shadow">
+      </div>
+    </div>
+
+    <!-- Mission & Vision -->
+    <div class="row mb-5">
+      <div class="col-md-6">
+        <div class="card value-card">
+          <h4>Our Mission</h4>
+          <p>To simplify daily living by offering reliable, affordable, and high-quality service solutions right at your doorstep.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card value-card">
+          <h4>Our Vision</h4>
+          <p>To become India’s most trusted digital service partner for every home and business.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Core Values -->
+    <div class="text-center mb-5">
+      <h3 class="mb-4">Our Core Values</h3>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="card core-card">
+            <h5>Trust</h5>
+            <p>Verified professionals with strict background checks.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card core-card">
+            <h5>Quality</h5>
+            <p>Top-rated experts, reviewed by real customers.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card core-card">
+            <h5>Affordability</h5>
+            <p>No hidden fees. Transparent pricing always.</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card core-card">
+            <h5>Convenience</h5>
+            <p>Easy booking, on-time delivery, 24/7 support.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Join CTA -->
+    <div class="text-center join-section">
+      <h4>Want to Work with Us?</h4>
+      <p>We're always looking for passionate individuals to join our growing network.</p>
+      <a href="/contactus" class="btn btn-primary">Contact Us</a>
+    </div>
+  </div>
+</section>
+<!-- Team Section -->
+
+<!-- Team Section -->
+<div class="text-center mb-5">
+  <h2 class="fw-bold mb-4">Meet Our Team</h2>
+  <div class="row g-4 justify-content-center">
+    <% const teamMembers = [
+      { name: "Het Mahabale", position: "CEO & Founder", img: "/images/het.jpg", detail: "Het Mahabale leads the company with 10+ years in operations and tech startups." },
+      { name: "Sneha Patel", position: "Marketing Head", img: "/images/team/sneha.jpg", detail: "Sneha drives the growth and brand visibility strategies at ALLSERVEZ." },
+      { name: "Amit Verma", position: "Tech Lead", img: "/images/team/amit.jpg", detail: "Amit oversees the platform’s development and technical roadmap." }
+    ]; %>
+
+    <% teamMembers.forEach((member, index) => { %>
+      <div class="col-md-4 col-sm-6">
+        <div class="text-center">
+          <img id="member" src="<%= member.img %>" alt="<%= member.name %>" class="rounded-circle shadow mb-3" width="130" height="130" style="object-fit: cover;">
+          <h5 class="fw-semibold mb-1"><%= member.name %></h5>
+          <p class="text-muted mb-2"><%= member.position %></p>
+
+          <!-- Dropdown for more details -->
+          <div class="dropdown">
+            <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" id="dropdownMenu<%= index %>" data-bs-toggle="dropdown" aria-expanded="false">
+              More Details
+            </button>
+            <ul class="dropdown-menu p-3 text-start shadow" aria-labelledby="dropdownMenu<%= index %>">
+              <li class="small text-muted"><%= member.detail %></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  </div>
+</div> here give image industry level hover effect 
+
+<%- include("../include/footer") %>

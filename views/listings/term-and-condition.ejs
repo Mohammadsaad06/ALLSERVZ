@@ -1,0 +1,66 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../include/navbar') %>
+
+<!-- Page-specific CSS -->
+<link rel="stylesheet" href="/css/term-and-condition.css">
+
+<section class="terms-section py-5" style="margin-top: 5rem;">
+  <div class="container">
+    <h1 class="fw-bold mb-4 text-center">Terms & Conditions</h1>
+
+    <p class="text-muted">Effective Date: <%= new Date().toLocaleDateString("en-IN") %></p>
+
+    <p>Welcome to <strong>ALLSERVEZ</strong>. These Terms and Conditions ("Terms") govern your use of our website, mobile platform, and any related services. By accessing or using ALLSERVEZ, you agree to be bound by these Terms. If you do not agree, please do not use our platform.</p>
+
+    <h4 class="mt-5">1. Acceptance of Terms</h4>
+    <p>By accessing, browsing, or booking services through ALLSERVEZ, you acknowledge that you have read, understood, and agree to be bound by these Terms, as well as our <a href="/privacy-policy">Privacy Policy</a>.</p>
+
+    <h4 class="mt-4">2. Eligibility</h4>
+    <p>You must be at least 18 years old or have the supervision of a legal guardian to use this platform. By using the platform, you represent and warrant that you meet these requirements.</p>
+
+    <h4 class="mt-4">3. Service Usage</h4>
+    <p>ALLSERVEZ offers a platform to connect users with trusted home service providers (electricians, plumbers, appliance technicians, etc.). While we verify provider credentials, the actual service is performed by third-party professionals.</p>
+
+    <h4 class="mt-4">4. User Obligations</h4>
+    <ul>
+      <li>Provide truthful and accurate personal information.</li>
+      <li>Ensure access to the service location during the booking slot.</li>
+      <li>Refrain from harassing service providers or engaging in illegal activities.</li>
+    </ul>
+
+    <h4 class="mt-4">5. Booking, Payment & Cancellations</h4>
+    <ul>
+      <li>All bookings are subject to confirmation and availability.</li>
+      <li>Prices are shown in INR and may vary based on service type, location, and time.</li>
+      <li>Online payments are processed securely via third-party gateways.</li>
+      <li>Cancellation and refund terms are detailed in our <a href="/refund-policy">Refund Policy</a>.</li>
+    </ul>
+
+    <h4 class="mt-4">6. Service Quality & Liability</h4>
+    <p>While we work with experienced professionals, ALLSERVEZ is not responsible for any damage, loss, or injury resulting from services provided. Any complaints should be reported within 24 hours of service delivery.</p>
+
+    <h4 class="mt-4">7. Intellectual Property</h4>
+    <p>All website content, branding, and visual assets are the intellectual property of ALLSERVEZ. You may not copy, reproduce, or distribute without prior written permission.</p>
+
+    <h4 class="mt-4">8. Third-Party Links</h4>
+    <p>Our platform may contain links to external websites. We are not responsible for the content, privacy, or practices of those websites.</p>
+
+    <h4 class="mt-4">9. Account Suspension & Termination</h4>
+    <p>ALLSERVEZ reserves the right to suspend or terminate user access for violating these Terms or engaging in fraudulent/abusive behavior.</p>
+
+    <h4 class="mt-4">10. Modifications</h4>
+    <p>We may revise these Terms from time to time. Updated terms will be posted on this page. Continued use of the platform signifies acceptance of the revised Terms.</p>
+
+    <h4 class="mt-4">11. Governing Law</h4>
+    <p>These Terms shall be governed by and construed in accordance with the laws of India. Disputes will be subject to the jurisdiction of courts located in [Your City, e.g., Mumbai, Delhi].</p>
+
+    <h4 class="mt-4">12. Contact Information</h4>
+    <p>For questions, concerns, or legal notices, please contact:</p>
+    <p>Email: <a href="mailto:support@allservez.com">support@allservez.com</a></p>
+    <p>Address: [Insert Company Address]</p>
+
+    <p class="mt-5 text-muted">Last updated: <%= new Date().toLocaleDateString("en-IN") %></p>
+  </div>
+</section>
+
+<%- include('../include/footer') %>

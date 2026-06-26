@@ -1,0 +1,102 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<div class="container py-5" style="margin-top: 4rem;">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+          <h2 class="text-center mb-4 fw-bold text-primary">
+            Pay with Credit/Debit Card
+          </h2>
+          <form>
+            <!-- Cardholder Name -->
+            <div class="mb-3">
+              <label for="cardName" class="form-label">
+                <i class="fa-solid fa-user me-2 text-primary"></i>Cardholder Name
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="cardName"
+                placeholder="Your Name on Card"
+                required
+              />
+            </div>
+
+            <!-- Card Number -->
+            <div class="mb-3">
+              <label for="cardNumber" class="form-label">
+                <i class="fa-solid fa-credit-card me-2 text-primary"></i>Card Number
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                id="cardNumber"
+                placeholder="1234 5678 9012 3456"
+                maxlength="19"
+                pattern="\d{4} \d{4} \d{4} \d{4}"
+                required
+              />
+            </div>
+
+            <!-- Expiry & CVV -->
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="expiryDate" class="form-label">
+                  <i class="fa-solid fa-calendar me-2 text-primary"></i>Expiry Date
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="expiryDate"
+                  placeholder="MM/YY"
+                  pattern="\d{2}/\d{2}"
+                  required
+                />
+              </div>
+              <div class="col-md-6 mb-4">
+                <label for="cvv" class="form-label">
+                  <i class="fa-solid fa-lock me-2 text-primary"></i>CVV
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  id="cvv"
+                  placeholder="3-digit CVV"
+                  maxlength="3"
+                  pattern="\d{3}"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Pay Button -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-success fw-semibold">
+                <i class="fa-solid fa-check-circle me-2"></i>Complete Payment
+              </button>
+            </div>
+          </form>
+
+          <p class="text-center mt-4 text-muted small">
+            Your payment is secure and encrypted.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../include/footer") %>
+
+<script>
+  // Optional: Auto format card number input
+  const cardNumber = document.getElementById("cardNumber");
+  cardNumber.addEventListener("input", function () {
+    this.value = this.value
+      .replace(/\D/g, "")
+      .replace(/(.{4})/g, "$1 ")
+      .trim();
+  });
+</script>

@@ -1,0 +1,217 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<%
+  function slugify(text) {
+    return text.toString().toLowerCase().trim().replace(/\s+/g, '-');
+  }
+%>
+
+<!-- Hero Carousel -->
+<section class="promo-carousel py-5">
+  <div class="container-fluid px-lg-5">
+    <div id="promoCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active" data-aos="fade-right">
+          <div class="row g-0 align-items-center shadow-lg rounded-4 overflow-hidden min-vh-60">
+            <div class="col-md-6 p-5 bg-light">
+              <h1 class="fw-bold display-5 hero-heading">Give your space the<br> glow-up it deserves</h1>
+              <p class="lead text-muted mt-3">Home Painting</p>
+              <a href="/book-now?service=<%= encodeURIComponent('Home Painting') %>" 
+                 class="btn btn-outline-primary btn-sm px-3 fw-semibold hero-btn w-100 text-center">
+                Book Now
+              </a>
+            </div>
+            <div class="col-md-6 hero-img-wrapper">
+              <img src="/images/carousal-1.webp" alt="Home Painting" class="img-fluid hero-img" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item" data-aos="fade-left">
+          <div class="row g-0 align-items-center shadow-lg rounded-4 overflow-hidden min-vh-60">
+            <div class="col-md-6 p-5 bg-light">
+              <h1 class="fw-bold display-5 hero-heading">Sparkling Clean Homes</h1>
+              <p class="lead text-muted mt-3">Kitchen Deep Cleaning</p>
+              <a href="/book-now?service=<%= encodeURIComponent('Kitchen Deep Cleaning') %>" 
+                 class="btn btn-outline-primary btn-sm px-3 fw-semibold hero-btn w-100 text-center">
+                Book Now
+              </a>
+            </div>
+            <div class="col-md-6 hero-img-wrapper">
+              <img src="/images/kitchen-cleaning.jpg" alt="Kitchen Cleaning" class="img-fluid hero-img" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item" data-aos="fade-up">
+          <div class="row g-0 align-items-center shadow-lg rounded-4 overflow-hidden min-vh-60">
+            <div class="col-md-6 p-5 bg-light">
+              <h1 class="fw-bold display-5 hero-heading">Keep Your Kitchen Sparkling</h1>
+              <p class="lead text-muted mt-3">Chimney Cleaning</p>
+              <a href="/book-now?service=<%= encodeURIComponent('Chimney Cleaning') %>" 
+                 class="btn btn-outline-primary btn-sm px-3 fw-semibold hero-btn w-100 text-center">
+                Book Now
+              </a>
+            </div>
+            <div class="col-md-6 hero-img-wrapper">
+              <img src="/images/kitchen.jpg" alt="Chimney Cleaning" class="img-fluid hero-img" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Controls -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon bg-dark rounded-circle p-2" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Top Services Section -->
+<div class="container my-5 position-relative bg-white py-4 rounded shadow-sm">
+  <h2 class="text-center mb-4">🔥 Most Booked Services by Our Customers</h2>
+  
+  <button class="scroll-btn left btn btn-outline-secondary position-absolute top-50 start-0 translate-middle-y" 
+          style="z-index:10;" onclick="scrollServices(-1, 'servicesScroll')">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+  <button class="scroll-btn right btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y" 
+          style="z-index:10;" onclick="scrollServices(1, 'servicesScroll')">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <div class="services-scroll-container d-flex overflow-auto px-5" id="servicesScroll" style="scroll-behavior: smooth;">
+    <% topServices.forEach((service, index) => { %>
+      <div class="card service-card mx-3 flex-shrink-0 border-0 shadow-sm hover-lift" 
+           style="width: 260px; border-radius: 1rem;" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+        <div class="card-img-wrapper position-relative">
+          <img src="<%= service.image.startsWith('/') ? service.image : '/' + service.image %>" 
+               class="card-img-top rounded-top" style="height: 180px; object-fit: cover;" alt="<%= service.title %>">
+          <% if (service.rating) { %>
+            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
+              <%= service.rating %> ★
+            </span>
+          <% } %>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="fw-semibold mb-2"><%= service.title %></h5>
+          <% if (service.discount > 0) { %>
+            <div class="mb-2">
+              <span class="text-danger fw-bold">₹<%= service.discountedPrice %></span>
+              <span class="text-muted text-decoration-line-through ms-2">₹<%= service.price %></span>
+              <span class="badge bg-success ms-1">-<%= service.discount %>%</span>
+            </div>
+          <% } else { %>
+            <div class="mb-2 fw-bold">₹<%= service.price %></div>
+          <% } %>
+          <a href="/book-now?service=<%= service.slug %>" class="btn btn-primary w-100 mt-auto">Book Now</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- AC Services Section -->
+<div class="container my-5 position-relative bg-white py-4 rounded shadow-sm">
+  <h2 class="text-center mb-4">🌬️ Stay Cool with Expert AC Care</h2>
+  
+  <button class="scroll-btn left btn btn-outline-secondary position-absolute top-50 start-0 translate-middle-y" 
+          style="z-index:10;" onclick="scrollServices(-1, 'acServicesScroll')">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+  <button class="scroll-btn right btn btn-outline-secondary position-absolute top-50 end-0 translate-middle-y" 
+          style="z-index:10;" onclick="scrollServices(1, 'acServicesScroll')">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <div class="services-scroll-container d-flex overflow-auto px-5" id="acServicesScroll" style="scroll-behavior: smooth;">
+    <% acServices.forEach((service, index) => { %>
+      <div class="card service-card mx-3 flex-shrink-0 border-0 shadow-sm hover-lift" 
+           style="width: 260px; border-radius: 1rem;" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
+        <div class="card-img-wrapper position-relative">
+          <img src="<%= service.image.startsWith('/') ? service.image : '/' + service.image %>" 
+               class="card-img-top rounded-top" style="height: 180px; object-fit: cover;" alt="<%= service.title %>">
+          <% if (service.rating) { %>
+            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2">
+              <%= service.rating %> ★
+            </span>
+          <% } %>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="fw-semibold mb-2"><%= service.title %></h5>
+          <% if (service.discount > 0) { %>
+            <div class="mb-2">
+              <span class="text-danger fw-bold">₹<%= service.discountedPrice %></span>
+              <span class="text-muted text-decoration-line-through ms-2">₹<%= service.price %></span>
+              <span class="badge bg-success ms-1">-<%= service.discount %>%</span>
+            </div>
+          <% } else { %>
+            <div class="mb-2 fw-bold">₹<%= service.price %></div>
+          <% } %>
+          <a href="/book-now?service=<%= service.slug %>" class="btn btn-primary w-100 mt-auto">Book Now</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<!-- Hero Section: Left Text - Right Image -->
+<section class="hero-section py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0" style="margin-top: 3rem;">
+        <h1 class="display-5 fw-bold text-dark mb-3">Book Trusted Home Services</h1>
+        <p class="lead text-muted">
+          Reliable technicians at your doorstep — AC servicing, plumbing, appliance repair & more. Track live, pay securely.
+        </p>
+        <div class="usp-badges d-flex gap-3 mt-3">
+          <div class="badge bg-primary text-white p-2 shadow-sm">10k+ Bookings</div>
+          <div class="badge bg-success text-white p-2 shadow-sm">Trusted Experts</div>
+          <div class="badge bg-info text-white p-2 shadow-sm">24x7 Support</div>
+        </div>
+        <a href="/services" class="btn btn-primary btn-lg px-4 mt-3">Explore Services</a>
+      </div>
+      <div class="col-lg-6 text-center" style="margin-top: 3rem;">
+        <img src="/images/Heroimage-1.png" alt="ALLSERVEZ Home Services" class="img-fluid rounded shadow-sm hero-img">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Info Sections -->
+<section class="info-section bg-lightblue py-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img src="/images/heroimage2.png" alt="Why Choose Us" class="img-fluid rounded">
+      </div>
+      <div class="col-md-6">
+        <h2 class="fw-bold">Why Choose ALLSERVEZ?</h2>
+        <ul class="list-unstyled mt-3">
+          <li>✔ Verified Experts</li>
+          <li>✔ Transparent Pricing</li>
+          <li>✔ Live Support 24x7</li>
+        </ul>
+        <a href="/services" class="btn btn-primary btn-lg px-4 mt-3">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info-section bg-lightgray py-5">
+  <div class="container">
+    <div class="row align-items-center flex-md-row-reverse">
+      <div class="col-md-6 text-center mb-4 mb-md-0">
+        <img src="/images/heroimage-3.png" alt="Trusted by Thousands" class="img-fluid rounded" style="height

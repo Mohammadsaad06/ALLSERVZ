@@ -1,0 +1,40 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<div class="container text-center py-5" style="margin-top: 5rem;">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <div class="card shadow border-0 rounded-4 p-4">
+        <div class="card-body">
+          <i class="fa-solid fa-circle-check text-success display-3 mb-3"></i>
+          <h2 class="fw-bold text-success mb-3">Booking Confirmed!</h2>
+          <p class="lead">Thank you for booking your service with <strong>ALLSERVEZ</strong>.</p>
+          <p class="text-muted mb-4">Our team will contact you shortly for confirmation and further instructions.</p>
+
+          <div class="text-start border rounded-3 p-4 bg-light mb-4">
+            <h5 class="fw-semibold mb-3 text-primary">Booking Summary</h5>
+            <ul class="list-unstyled">
+              <li><strong>Service:</strong> <%= service?.title || "Service Name" %></li>
+              <li><strong>Customer:</strong> <%= booking?.customerName || "Your Name" %></li>
+              <li><strong>Date:</strong> <%= booking?.scheduledDate || "Scheduled Date" %></li>
+              <li><strong>Time Slot:</strong> <%= booking?.scheduledTimeSlot || "Time Slot" %></li>
+              <li><strong>Payment:</strong> <%= booking?.paymentMode || "Payment Method" %></li>
+            </ul>
+          </div>
+
+          <a href="/" class="btn btn-primary px-4 fw-semibold">
+            <i class="fa-solid fa-house me-2"></i>Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../include/footer") %>
+
+<script>
+  setTimeout(() => {
+    window.location.href = "/payment/upi/success"; // change based on method
+  }, 3000); // redirect after 3 seconds
+</script>

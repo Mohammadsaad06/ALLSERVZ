@@ -1,0 +1,50 @@
+.contact-section h1, 
+.contact-section h4 {
+  color: #333;
+}
+
+.contact-section .form-control {
+  border-radius: 0.5rem;
+  border: 1px solid #ced4da;
+}
+
+.contact-section .btn-warning {
+  background-color: #ff9900;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.contact-section .btn-warning:hover {
+  background-color: #e68a00;
+  transform: scale(1.02);
+}
+
+.mt-4 a {
+  background-color: #e2e8f0;
+  color: #334155;
+  font-size: 1.25rem;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+  text-decoration: none;
+}
+.mt-4 a.instagram:hover {
+  background-color: rgb(241, 34, 68); /* Instagram pink-red */
+  color: #ffffff;
+}
+
+.mt-4 a.facebook:hover {
+  background-color: #1877f2; /* Facebook blue */
+  color: #ffffff;
+}
+
+.mt-4 a.linkedin:hover {
+  background-color: #0a66c2; /* LinkedIn blue */
+  color: #ffffff;
+}

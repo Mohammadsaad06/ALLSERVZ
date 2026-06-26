@@ -1,0 +1,97 @@
+/* Container */
+.reviews-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+
+/* Heading */
+.reviews-heading {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+/* No reviews message */
+.no-reviews {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Reviews Grid */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Review Card */
+.review-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* Header */
+.review-header {
+    margin-bottom: 10px;
+}
+
+.service-name {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.review-user {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* Stars */
+.stars {
+    margin: 10px 0;
+}
+
+.star {
+    font-size: 18px;
+    color: #ccc;
+    margin-right: 2px;
+    transition: color 0.3s;
+}
+
+.star.filled {
+    color: #FFD700;
+}
+
+/* Comment */
+.review-comment {
+    font-style: italic;
+    color: #555;
+    margin: 15px 0;
+    min-height: 60px;
+}
+
+/* Date */
+.review-date {
+    font-size: 0.8rem;
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .reviews-container {
+        padding: 0 15px;
+    }
+}

@@ -1,0 +1,161 @@
+.terms-section {
+  background: linear-gradient(to right, #fdfbfb, #ebedee);
+  padding: 4rem 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.terms-section .container {
+  background-color: #fff;
+  padding: 3rem 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+  max-width: 900px;
+  margin: auto;
+  transition: transform 0.3s ease;
+}
+
+.terms-section h1 {
+  color: #0d6efd;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.terms-section h4 {
+  color: #333;
+  margin-top: 2rem;
+  font-weight: 600;
+  position: relative;
+  padding-left: 0.8rem;
+  border-left: 4px solid #0d6efd;
+  font-size: 1.3rem;
+}
+
+.terms-section p {
+  color: #444;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  margin-top: 0.8rem;
+}
+
+.terms-section ul {
+  padding-left: 1.2rem;
+  margin-top: 0.5rem;
+}
+
+.terms-section ul li {
+  position: relative;
+  margin-bottom: 0.6rem;
+  padding-left: 1.2rem;
+  font-size: 1rem;
+  color: #555;
+}
+
+.terms-section ul li::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: #0d6efd;
+  font-size: 0.9rem;
+}
+
+.terms-section a {
+  color: #0d6efd;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.terms-section a:hover {
+  color: #084298;
+  text-decoration: underline;
+}
+
+.terms-section .text-muted {
+  font-size: 0.95rem;
+  color: #888;
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* Responsive: Tablets */
+@media (max-width: 992px) {
+  .terms-section h1 {
+    font-size: 2.2rem;
+  }
+
+  .terms-section .container {
+    padding: 2.5rem 2rem;
+  }
+
+  .terms-section h4 {
+    font-size: 1.2rem;
+  }
+
+  .terms-section p,
+  .terms-section ul li {
+    font-size: 1rem;
+  }
+}
+
+/* Responsive: Phones */
+@media (max-width: 768px) {
+  .terms-section {
+    padding: 3rem 1rem;
+  }
+
+  .terms-section h1 {
+    font-size: 1.9rem;
+  }
+
+  .terms-section .container {
+    padding: 2rem 1.2rem;
+  }
+
+  .terms-section h4 {
+    font-size: 1.1rem;
+  }
+
+  .terms-section p,
+  .terms-section ul li {
+    font-size: 0.95rem;
+  }
+
+  .terms-section ul {
+    padding-left: 1rem;
+  }
+
+  .terms-section ul li::before {
+    font-size: 0.85rem;
+  }
+}
+
+/* Responsive: Small Phones */
+@media (max-width: 480px) {
+  .terms-section {
+    padding: 2.5rem 1rem;
+  }
+
+  .terms-section h1 {
+    font-size: 1.7rem;
+  }
+
+  .terms-section .container {
+    padding: 1.5rem 1rem;
+  }
+
+  .terms-section h4 {
+    font-size: 1rem;
+  }
+
+  .terms-section p,
+  .terms-section ul li {
+    font-size: 0.9rem;
+  }
+
+  .terms-section ul li::before {
+    font-size: 0.8rem;
+  }
+}

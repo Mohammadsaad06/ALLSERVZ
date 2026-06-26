@@ -1,0 +1,69 @@
+/* Premium Hero Section */
+.premium-hero {
+  background: linear-gradient(to right, #f59e0b, #ea580c);
+  min-height: 300px;
+  padding: 4rem 0;
+}
+
+/* Benefit & Pricing Cards Shared */
+.benefit-card,
+.pricing-card,
+.extra-benefits .text-center {
+  background-color: #fff;
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover Effects for All Cards */
+.benefit-card:hover,
+.pricing-card:hover,
+.extra-benefits .text-center:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* Pricing Card Specific */
+.pricing-card.featured {
+  background-color: #e6fff5;
+  border-color: #28a745;
+}
+
+/* CTA Button Styling */
+.premium-hero .btn-warning {
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.premium-hero .btn-warning:hover {
+ background-color: #cc7722;
+  transform: translateY(-3px);
+}
+
+/* Icon Sizing for Extra Perks */
+.extra-benefits i {
+  font-size: 1.8rem;
+}
+
+/* General Typography Cleanup */
+h2, h5, h6 {
+  font-family: 'Segoe UI', sans-serif;
+}
+
+
+@media (max-width: 768px) {
+  .premium-hero {
+    padding: 3rem 1rem;
+    text-align: center;
+  }
+
+  .premium-hero h1 {
+    font-size: 2rem;
+  }
+
+  .pricing-card,
+  .benefit-card,
+  .extra-benefits .text-center {
+    padding: 1.5rem;
+  }
+}

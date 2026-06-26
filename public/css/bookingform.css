@@ -1,0 +1,110 @@
+/* booking-form.css */
+
+:root {
+  --primary-color: #007bff;
+  --light-bg: #f8f9fa;
+  --border-radius: 0.75rem;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background-color: var(--light-bg);
+  min-height: 100vh;
+}
+
+/* Booking Form Page */
+.booking-form-page {
+  background-color: var(--light-bg);
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* Card Container */
+.booking-form-page .card {
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  border: none;
+  margin-top: 1rem;
+}
+
+/* Heading */
+.booking-form-page h2 {
+  font-size: 1.8rem;
+  color: #212529;
+  font-weight: 700;
+}
+
+/* Form Labels */
+.booking-form-page .form-label {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.booking-form-page .form-label i {
+  font-size: 1.1rem;
+  margin-right: 0.5rem;
+}
+
+/* Input Fields */
+.booking-form-page .form-control,
+.booking-form-page .form-select {
+  border-radius: 0.5rem;
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  transition: border-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out;
+}
+
+/* Focus Styles */
+.booking-form-page .form-control:focus,
+.booking-form-page .form-select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.15);
+  outline: none;
+}
+
+/* Submit Button */
+.booking-form-page .btn-primary {
+  background-color: var(--primary-color);
+  border: none;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.booking-form-page .btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.booking-form-page .btn-primary:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.4);
+}
+
+/* Error Feedback */
+.booking-form-page .invalid-feedback {
+  font-size: 0.875rem;
+}
+
+/* Mobile Tweaks */
+@media (max-width: 768px) {
+  .booking-form-page {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  .booking-form-page h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .booking-form-page .form-control,
+  .booking-form-page .form-select {
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+  }
+}

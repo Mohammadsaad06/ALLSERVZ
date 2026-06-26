@@ -1,0 +1,51 @@
+.investor-hero {
+  background: linear-gradient(to right, #0f172a, #1e3a8a);
+  padding: 5rem 0;
+  color: white;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: 2px solid #2563eb;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  color: #0f172a;
+}
+
+.investor-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.investor-list li {
+  margin-bottom: 1rem;
+}
+
+.investor-list a {
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.investor-list a:hover {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+.investor-card {
+  background-color: #f8fafc;
+  border-left: 5px solid #2563eb;
+  transition: transform 0.3s ease;
+}
+
+.investor-card:hover {
+  transform: translateY(-5px);
+}
+
+.contact-box {
+  background-color: #e0f2fe;
+  border-left: 5px solid #0ea5e9;
+}

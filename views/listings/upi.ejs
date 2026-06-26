@@ -1,0 +1,32 @@
+<% layout('layouts/boilerplate') %>
+<%- include('../include/navbar') %>
+
+<section class="py-5" style="margin-top: 5rem; background-color: #f8f9fa;">
+  <div class="container">
+    <div class="row justify-content-center align-items-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="card shadow border-0 rounded-4 p-4 text-center">
+          <h2 class="fw-bold text-primary mb-3">
+            <i class="fa-solid fa-indian-rupee-sign me-2"></i>Complete Your UPI Payment
+          </h2>
+
+          <p class="lead mb-4">Scan the QR code below using any UPI app</p>
+
+          <div class="d-flex justify-content-center mb-4">
+            <img src="/images/payment-qr.png" alt="UPI QR Code" class="img-fluid rounded" style="max-width: 250px;" />
+          </div>
+
+          <div class="alert alert-info px-3">
+            <i class="fa-solid fa-clock me-1"></i> After successful payment, our team will confirm your booking shortly.
+          </div>
+
+          <a href="/" class="btn btn-success fw-semibold mt-3 px-4 py-2">
+            <i class="fa-solid fa-arrow-left me-2"></i>Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('../include/footer') %>

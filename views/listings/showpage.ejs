@@ -1,0 +1,195 @@
+<% layout('layouts/boilerplate') %>
+<%- include("../include/navbar") %>
+
+<!-- Page-specific CSS -->
+<link rel="stylesheet" href="/css/showpage.css">
+
+<div class="container my-5 service-details">
+  <div class="row gx-5" style="margin-top: 6rem;">
+    <!-- Left Column: Image & Gallery -->
+    <div class="col-lg-6 mb-4">
+      <div class="main-image-wrapper position-relative">
+        <img
+          src="<%= service.image || '/images/default-service.jpg' %>"
+          class="img-fluid rounded shadow main-image"
+          alt="<%= service.title %>"
+          data-toggle="image-zoom"
+          data-src="<%= service.image || '/images/default-service.jpg' %>"
+          onerror="this.src='/images/default-service.jpg'">
+
+        <% if (service.discount > 0) { %>
+          <span class="discount-badge bg-danger text-white">
+            <%= service.discount %>% OFF
+          </span>
+        <% } %>
+      </div>
+
+      <% if (service.gallery && service.gallery.length) { %>
+        <div class="d-flex flex-wrap mt-3 gap-2">
+          <% service.gallery.forEach((img) => { %>
+            <img src="<%= img %>"
+                 class="img-thumbnail gallery-thumb"
+                 style="width:80px;height:80px;object-fit:cover;"
+                 onclick="$('.main-image').attr('src','<%= img %>').data('src','<%= img %>')">
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Right Column: Service Info -->
+    <div class="col-lg-6">
+      <h1 class="fw-bold mb-2"><%= service.title %></h1>
+
+      <% if (service.rating) { %>
+        <div class="d-flex align-items-center mb-3">
+          <div class="stars me-2" style="color:#ffc107;">
+            <% for(let i = 1; i <= 5; i++) { %>
+              <i class="bi bi-star<%= i <= Math.round(service.rating) ? '-fill' : '' %>"></i>
+            <% } %>
+          </div>
+          <span class="text-muted small">(<%= service.reviewCount || 'No' %> reviews)</span>
+        </div>
+      <% } %>
+
+      <p class="lead text-muted"><%= service.description %></p>
+
+      <!-- Pricing -->
+      <div class="price-container p-3 mb-4 rounded shadow-sm bg-light">
+        <% if (service.discount > 0) { %>
+          <div class="d-flex align-items-center mb-1">
+            <h2 class="text-danger fw-bold mb-0 me-3">₹<%= service.discountedPrice %></h2>
+            <del class="text-muted me-2">₹<%= service.price %></del>
+            <span class="badge bg-success">
+              Save ₹<%= service.price - service.discountedPrice %>
+            </span>
+          </div>
+        <% } else { %>
+          <h2 class="fw-bold mb-1">₹<%= service.price %></h2>
+        <% } %>
+        <small class="text-muted">Inclusive of all taxes</small>
+      </div>
+
+      <!-- Highlights / Features -->
+      <% if (service.features && service.features.length) { %>
+        <div class="features mb-4">
+          <h5 class="fw-semibold mb-2">
+            <i class="bi bi-check-circle-fill text-success me-2"></i> Highlights
+          </h5>
+          <ul class="list-group list-group-flush">
+            <% service.features.forEach(f => { %>
+              <li class="list-group-item ps-0 border-0">
+                <i class="bi bi-check2 text-success me-2"></i>
+                <%= f %>
+              </li>
+            <% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <!-- Call-to-Action (Sticky Booking Section) -->
+      <div class="sticky-top booking-cta">
+        <div class="d-flex flex-wrap gap-3">
+          <a href="/book-now?service=<%= service.slug %>" class="btn btn-primary flex-fill">
+            <i class="bi bi-calendar-check"></i> Book Now
+          </a>
+          <button class="btn btn-save flex-fill save">
+            <i class="bi bi-heart"></i> Save
+          </button>
+        </div>
+      </div>
+
+      <!-- Extra Info -->
+      <div class="mt-4 pt-3 border-top extra-info">
+        <% if (service.duration) { %>
+          <p><strong>Duration:</strong> <%= service.duration %></p>
+        <% } %>
+        <% if (service.category) { %>
+          <p><strong>Category:</strong> <%= service.category %></p>
+        <% } %>
+        <% if (service.provider) { %>
+          <p><strong>Provider:</strong> <%= service.provider %></p>
+        <% } %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs Section -->
+  <div class="row mt-5">
+    <div class="col-12">
+      <ul class="nav nav-tabs" id="serviceTabs">
+        <li class="nav-item">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#details">Details</button>
+        </li>
+        <% if (service.faqs && service.faqs.length) { %>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#faq">FAQs</button>
+          </li>
+        <% } %>
+        <% if (service.reviews && service.reviews.length) { %>
+          <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">Reviews</button>
+          </li>
+        <% } %>
+      </ul>
+
+      <div class="tab-content p-3 border border-top-0 rounded-bottom shadow-sm">
+        <div id="details" class="tab-pane fade show active">
+          <%= service.details || 'No details available.' %>
+        </div>
+
+        <% if (service.faqs && service.faqs.length) { %>
+          <div id="faq" class="tab-pane fade">
+            <div class="accordion" id="faqAccordion">
+              <% service.faqs.forEach((faq, i) => { %>
+                <div class="accordion-item">
+                  <h2 class="accordion-header" id="faq<%= i %>">
+                    <button class="accordion-button <%= i>0 ? 'collapsed' : '' %>" data-bs-toggle="collapse" data-bs-target="#collapse<%= i %>">
+                      <%= faq.question %>
+                    </button>
+                  </h2>
+                  <div id="collapse<%= i %>" class="accordion-collapse collapse <%= i===0 ? 'show' : '' %>">
+                    <div class="accordion-body"><%= faq.answer %></div>
+                  </div>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (service.reviews && service.reviews.length) { %>
+          <div id="reviews" class="tab-pane fade">
+            <% service.reviews.forEach(r => { %>
+              <div class="card mb-3 shadow-sm">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between">
+                    <h5><%= r.user %></h5>
+                    <div class="text-warning">
+                      <% for (let i = 1; i <= 5; i++) { %>
+                        <i class="bi bi-star<%= i <= r.rating ? '-fill' : '' %>"></i>
+                      <% } %>
+                    </div>
+                  </div>
+                  <p class="text-muted small"><%= new Date(r.date).toLocaleDateString() %></p>
+                  <p><%= r.comment %></p>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("../include/footer") %>
+
+<!-- Image Zoom & Save Button Hover -->
+<script>
+  $(function () {
+    $('[data-toggle="image-zoom"]').modalZoom();
+    $('.save').hover(
+      () => $('.save').addClass('btn-danger').removeClass('btn-save'),
+      () => $('.save').removeClass('btn-danger').addClass('btn-save')
+    );
+  });
+</script>
